@@ -10,3 +10,7 @@ pandas
 nvidia-ml-py
 nvidia-ml-py
 onnxruntime
+onnx-graphsurgeon
+onnxscript
+ml_dtypes
+lief

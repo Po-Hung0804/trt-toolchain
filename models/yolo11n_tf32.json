@@ -13,6 +13,6 @@
   "onnx_nodes": 805,
   "engine_layers": 276,
   "engine_mb": 11.97,
-  "build_seconds": 21.2,
+  "build_seconds": 7.8,
   "tensorrt": "10.15.1.29"
 }

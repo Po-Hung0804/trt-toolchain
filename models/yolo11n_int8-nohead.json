@@ -1,0 +1,18 @@
+{
+  "engine": "models/yolo11n_int8-nohead.engine",
+  "onnx": "models/yolo11n_int8-nohead.onnx",
+  "precision": "int8",
+  "imgsz": 640,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 1763,
+  "engine_layers": 211,
+  "engine_mb": 6.13,
+  "build_seconds": 19.5,
+  "tensorrt": "10.15.1.29"
+}

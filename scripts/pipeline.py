@@ -82,10 +82,21 @@ def summarize(run_start, stem, batches):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", default="yolo11n.pt")
-    p.add_argument("--precisions", nargs="+", default=["tf32", "fp16"], choices=["fp32", "tf32", "fp16"])
+    p.add_argument("--precisions", nargs="+", default=["tf32", "fp16", "int8"],
+                   choices=["fp32", "tf32", "fp16", "int8"])
     p.add_argument("--batches", type=int, nargs="+", default=[1, 4, 8])
     p.add_argument("--iters", type=int, default=1000)
-    p.add_argument("--subset", type=int, default=0, help="images for mAP, 0 = full val2017")
+    p.add_argument("--subset", type=int, default=0,
+                   help="random images for mAP; when set, the eval split is not used")
+    p.add_argument("--images", default="data/coco/splits/eval.txt",
+                   help="image list for mAP (used if the file exists and --subset is 0)")
+    p.add_argument("--quant-method", choices=["entropy", "max"], default="entropy")
+    p.add_argument("--num-calib", type=int, default=256)
+    p.add_argument("--high-precision", choices=["fp16", "fp32"], default="fp16",
+                   help="passed to quantize_int8.py")
+    p.add_argument("--exclude", nargs="*", default=[], help="node-name regexes kept out of INT8")
+    p.add_argument("--int8-tag", default="",
+                   help="name for an INT8 experiment, e.g. hp32 -> files yolo11n_int8-hp32.*, row 'TensorRT INT8-HP32'")
     p.add_argument("--cooldown", type=int, default=30, help="seconds between benchmarks")
     p.add_argument("--skip-baseline", action="store_true", help="skip the PyTorch latency and mAP steps")
     p.add_argument("--skip-eval", action="store_true", help="skip all mAP steps")
@@ -100,25 +111,44 @@ def main():
     max_eval_batch = profile[2]
     r = Runner(args.dry_run)
  
+    if args.subset == 0 and Path(args.images).exists():
+        eval_set = ["--images", args.images]
+        print(f"mAP on {args.images}")
+    else:
+        eval_set = ["--subset", args.subset]
+        print(f"mAP on {'full val2017' if args.subset == 0 else f'{args.subset} random images'}")
+        if "int8" in args.precisions and args.subset == 0:
+            print("warning: no eval split, so INT8 calibration images are also in the mAP set "
+                  "(run split_coco.py first)")
+ 
     if not args.skip_baseline:
         r.run("PyTorch latency", "bench.py", "--model", args.model, "--batches", *batches,
               "--iters", args.iters, "--no-e2e")
         if not args.skip_eval:
-            r.run("PyTorch mAP", "eval.py", "--model", args.model, "--subset", args.subset,
-                  "--batch", max_eval_batch)
+            r.run("PyTorch mAP", "eval.py", "--model", args.model, *eval_set, "--batch", max_eval_batch)
         r.cool(args.cooldown)
  
     r.run("ONNX export", "export_onnx.py", "--model", args.model)
  
     for prec in args.precisions:
-        engine = Path("models") / f"{stem}_{prec}.engine"
-        r.run(f"build {prec}", "build_engine.py", "--onnx", onnx, "--precision", prec, "--batch", *profile)
+        src = onnx
+        label = prec  # what goes into file names and the CSV precision column
+        if prec == "int8":
+            label = f"int8-{args.int8_tag}" if args.int8_tag else "int8"
+            src = Path("models") / f"{stem}_{label}.onnx"
+            exclude = ["--exclude", *args.exclude] if args.exclude else []
+            r.run(f"INT8 quantization ({label})", "quantize_int8.py", "--onnx", onnx, "--out", src,
+                  "--method", args.quant_method, "--num-calib", args.num_calib,
+                  "--high-precision", args.high_precision, *exclude)
+        engine = Path("models") / f"{stem}_{label}.engine"
+        r.run(f"build {label}", "build_engine.py", "--onnx", src, "--precision", prec,
+              "--batch", *profile, "--out", engine)
         r.cool(args.cooldown)
-        r.run(f"TensorRT {prec} latency", "bench_trt.py", "--engine", engine, "--precision", prec,
+        r.run(f"TensorRT {label} latency", "bench_trt.py", "--engine", engine, "--precision", label,
               "--batches", *batches, "--iters", args.iters)
         if not args.skip_eval:
-            r.run(f"TensorRT {prec} mAP", "eval.py", "--model", engine, "--precision", prec,
-                  "--subset", args.subset, "--batch", max_eval_batch)
+            r.run(f"TensorRT {label} mAP", "eval.py", "--model", engine, "--precision", label,
+                  *eval_set, "--batch", max_eval_batch)
  
     if args.dry_run:
         return

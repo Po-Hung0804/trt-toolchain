@@ -30,11 +30,21 @@ def parse_onnx(builder, onnx_path):
         raise RuntimeError(f"ONNX parse failed:\n{errors}")
     return network
 
-def set_precision(config, precision):
+def has_qdq(network):
+    return any(network.get_layer(i).type == trt.LayerType.QUANTIZE for i in range(network.num_layers))
+
+def set_precision(config, network, precision):
     # TF32 is default in TensorRT; only strict fp32 turns it off
     if precision=='fp32':
         config.clear_flag(trt.BuilderFlag.TF32)
     elif precision == "fp16":
+        config.set_flag(trt.BuilderFlag.FP16)
+    elif precision == "int8":
+        # Explicit quantization: the Q/DQ nodes decide which layers run in INT8.
+        # FP16 is allowed for the layers left unquantized (mixed precision).
+        if not has_qdq(network):
+            raise ValueError("int8 needs a Q/DQ ONNX; run quantize_int8.py first and pass its output")
+        config.set_flag(trt.BuilderFlag.INT8)
         config.set_flag(trt.BuilderFlag.FP16)
     elif precision != "tf32":
         raise ValueError(f"unsupported precision: {precision}")
@@ -71,7 +81,7 @@ def layer_info(engine_bytes: bytes) -> dict:
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--onnx", required=True)
-    p.add_argument("--precision", choices=["fp32", "tf32", "fp16"], default="fp16")
+    p.add_argument("--precision", choices=["fp32", "tf32", "fp16", "int8"], default="fp16")
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--batch", type=int, nargs=3, default=[1, 4, 8], metavar=("MIN", "OPT", "MAX"))
     p.add_argument("--workspace-gb", type=float, default=2.0, help="scratch memory TensorRT may use while building")
@@ -80,7 +90,11 @@ def main():
     args = p.parse_args()
  
     onnx_path = Path(args.onnx)
-    out = Path(args.out) if args.out else onnx_path.with_name(f"{onnx_path.stem}_{args.precision}.engine")
+    # yolo11n.onnx -> yolo11n_fp16.engine; yolo11n_int8.onnx -> yolo11n_int8.engine (no double suffix)
+    stem = onnx_path.stem
+    if not stem.endswith(f"_{args.precision}"):
+        stem = f"{stem}_{args.precision}"
+    out = Path(args.out) if args.out else onnx_path.with_name(f"{stem}.engine")
     out.parent.mkdir(parents=True, exist_ok=True)
  
     builder = trt.Builder(LOGGER)
@@ -88,7 +102,7 @@ def main():
     config = builder.create_builder_config()
     config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, int(args.workspace_gb * 2**30))
     config.profiling_verbosity = trt.ProfilingVerbosity.DETAILED  # keeps layer names for the inspector
-    set_precision(config, args.precision)
+    set_precision(config, network, args.precision)
     input_name = add_profile(builder, config, network, args.imgsz, tuple(args.batch))
     cache_path = Path(args.timing_cache)
     load_timing_cache(config, cache_path)

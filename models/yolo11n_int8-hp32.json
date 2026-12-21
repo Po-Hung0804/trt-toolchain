@@ -1,0 +1,18 @@
+{
+  "engine": "models/yolo11n_int8-hp32.engine",
+  "onnx": "models/yolo11n_int8-hp32.onnx",
+  "precision": "int8",
+  "imgsz": 640,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 1867,
+  "engine_layers": 218,
+  "engine_mb": 5.81,
+  "build_seconds": 25.3,
+  "tensorrt": "10.15.1.29"
+}
