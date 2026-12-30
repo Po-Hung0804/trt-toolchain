@@ -1,0 +1,5 @@
+timestamp,model,tensorrt,gpu,imgsz,batch,mode,iters,max_output_diff,launch_mean_ms,launch_p50_ms,launch_p99_ms,gpu_mean_ms,gpu_p50_ms,gpu_p99_ms,wall_mean_ms,wall_p50_ms,wall_p99_ms,gpu_temp_c,sm_clock_mhz
+2026-12-25T00:33:46,yolo11n_fp16,10.15.1.29,NVIDIA GeForce RTX 5050 Laptop GPU,640,1,enqueue,1000,0.0,0.924,0.847,3.688,2.109,2.006,3.688,2.232,2.122,3.902,58,2092
+2026-12-25T00:33:46,yolo11n_fp16,10.15.1.29,NVIDIA GeForce RTX 5050 Laptop GPU,640,1,graph,1000,0.0,0.024,0.018,0.075,0.809,0.804,0.877,0.916,0.904,1.018,58,2092
+2026-12-25T00:33:58,yolo11n_fp16,10.15.1.29,NVIDIA GeForce RTX 5050 Laptop GPU,640,8,enqueue,1000,0.0,1.396,1.029,3.991,5.13,5.166,5.642,5.383,5.41,5.93,64,2092
+2026-12-25T00:33:58,yolo11n_fp16,10.15.1.29,NVIDIA GeForce RTX 5050 Laptop GPU,640,8,graph,1000,0.0,0.031,0.025,0.109,4.531,4.47,4.761,4.822,4.778,5.173,64,2092

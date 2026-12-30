@@ -1,0 +1,4 @@
+trace,frames,kernels,infer_kernels,infer_launch_calls,frame_ms,span_ms,busy_ms,idle_late_launch_ms,idle_queued_ms,upload_cpu_ms,upload_busy_ms,upload_span_ms,preprocess_gpu_cpu_ms,preprocess_gpu_busy_ms,preprocess_gpu_span_ms,inference_cpu_ms,inference_busy_ms,inference_span_ms,download_cpu_ms,download_busy_ms,download_span_ms,sync_cpu_ms,sync_busy_ms,sync_span_ms,graph_blocks,unmatched,largest_gap_ms
+pytorch_b1,50,376.0,371.0,371.0,8.138,7.977,2.676,0.709,4.431,0.122,0.088,0.088,0.15,0.043,0.053,7.557,2.299,7.423,0.028,0.248,0.248,0.289,0.0,0.0,False,0,1.094
+trt_b1,50,195.0,190.0,190.0,2.781,2.657,1.214,0.0,1.446,0.08,0.087,0.087,0.145,0.046,0.057,1.49,0.876,2.178,0.042,0.211,0.211,1.028,0.0,0.0,False,0,0.62
+trt-graph_b1,50,195.0,190.0,1.0,1.443,1.283,1.175,0.0,0.107,0.073,0.086,0.086,0.118,0.047,0.055,0.064,0.81,0.822,0.021,0.236,0.236,1.141,0.0,0.0,False,0,0.202

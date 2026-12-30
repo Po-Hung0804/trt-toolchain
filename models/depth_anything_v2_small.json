@@ -1,0 +1,89 @@
+{
+  "source": "models/depth_anything_v2_small",
+  "onnx": "models/depth_anything_v2_small.onnx",
+  "size_mb": 94.51,
+  "opset": 17,
+  "input": {
+    "name": "images",
+    "shape": [
+      "batch",
+      3,
+      518,
+      518
+    ],
+    "range": "RGB float32 in [0, 1]",
+    "normalization": "ImageNet mean/std, inside the graph"
+  },
+  "output": {
+    "name": "depth",
+    "layout": "(batch, height, width) relative inverse depth"
+  },
+  "torch": "2.11.0a0+eb65b36914.nv26.02",
+  "onnx_version": "1.18.0",
+  "nodes_before_slim": 1369,
+  "nodes_after_slim": 730,
+  "op_types": {
+    "Add": 119,
+    "MatMul": 96,
+    "Mul": 72,
+    "Reshape": 65,
+    "Transpose": 53,
+    "Shape": 53,
+    "Gather": 49,
+    "Unsqueeze": 49,
+    "Concat": 42,
+    "Conv": 31,
+    "LayerNormalization": 28,
+    "Relu": 16,
+    "Div": 13,
+    "Softmax": 12,
+    "Erf": 12,
+    "Slice": 8,
+    "Resize": 5,
+    "ConvTranspose": 2,
+    "Sub": 1,
+    "Equal": 1,
+    "Where": 1,
+    "Expand": 1,
+    "Squeeze": 1
+  },
+  "tol": 0.001,
+  "verify": [
+    {
+      "input": "real, batch 1",
+      "shape": [
+        1,
+        518,
+        518
+      ],
+      "max_abs_diff": 0.000211,
+      "max_diff_vs_peak": 1.741e-05,
+      "absrel": 4e-07,
+      "pass": true
+    },
+    {
+      "input": "real, batch 4",
+      "shape": [
+        4,
+        518,
+        518
+      ],
+      "max_abs_diff": 0.000214,
+      "max_diff_vs_peak": 2.351e-05,
+      "absrel": 1.37e-06,
+      "pass": true
+    },
+    {
+      "input": "random, batch 4",
+      "shape": [
+        4,
+        518,
+        518
+      ],
+      "max_abs_diff": 5e-06,
+      "max_diff_vs_peak": 1.15e-06,
+      "absrel": 5e-07,
+      "pass": true
+    }
+  ]
+}

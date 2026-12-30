@@ -1,0 +1,33 @@
+{
+  "engine": "models/depth_anything_v2_small_int8.engine",
+  "onnx": "models/depth_anything_v2_small_int8.onnx",
+  "precision": "int8",
+  "imgsz": 518,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 2952,
+  "engine_layers": 242,
+  "engine_mb": 31.39,
+  "build_seconds": 36.2,
+  "tensorrt": "10.15.1.29",
+  "quantization": {
+    "source": "models/depth_anything_v2_small.onnx",
+    "onnx": "models/depth_anything_v2_small_int8.onnx",
+    "method": "max",
+    "num_calib": 64,
+    "calib_images_served": 64,
+    "calib_list": "data/coco/splits/calib.txt",
+    "excluded": {},
+    "high_precision": "fp32",
+    "quantize_seconds": 39.9,
+    "peak_ram_gb": 3.2,
+    "quantize_nodes": 227,
+    "dequantize_nodes": 227,
+    "total_nodes": 1184
+  }
+}

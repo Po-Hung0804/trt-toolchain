@@ -1,0 +1,18 @@
+{
+  "source": "models/yolo11n.onnx",
+  "onnx": "models/yolo11n_int8-mixed.onnx",
+  "method": "entropy",
+  "num_calib": 256,
+  "calib_images_served": 256,
+  "calib_list": "data/coco/splits/calib.txt",
+  "excluded": {
+    "/m/model.0/.*": 3,
+    "/m/model.23/.*": 84
+  },
+  "high_precision": "fp16",
+  "quantize_seconds": 82.5,
+  "quantized_convs": 62,
+  "quantize_nodes": 142,
+  "dequantize_nodes": 142,
+  "total_nodes": 614
+}

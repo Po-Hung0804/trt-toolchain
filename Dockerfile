@@ -12,3 +12,6 @@ WORKDIR /workspace/proj
 
 COPY requirements.txt .
 RUN pip install -r requirements.txt
+
+# Depth Anything V2 model definition. Separate layer so the packages above stay as they are.
+RUN pip install transformers==5.27.1

@@ -1,0 +1,19 @@
+{
+  "engine": "models/yolo11s_tf32.engine",
+  "onnx": "models/yolo11s.onnx",
+  "precision": "tf32",
+  "imgsz": 640,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 805,
+  "engine_layers": 189,
+  "engine_mb": 37.96,
+  "build_seconds": 24.3,
+  "tensorrt": "10.15.1.29",
+  "quantization": null
+}

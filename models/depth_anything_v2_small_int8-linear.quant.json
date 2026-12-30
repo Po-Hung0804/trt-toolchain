@@ -1,0 +1,22 @@
+{
+  "source": "models/depth_anything_v2_small.onnx",
+  "onnx": "models/depth_anything_v2_small_int8-linear.onnx",
+  "method": "max",
+  "num_calib": 64,
+  "calib_images_served": 64,
+  "calib_list": "data/coco/splits/calib.txt",
+  "excluded": {
+    "/net/neck/.*": 78,
+    "/net/head/.*": 10,
+    ".*/layer.[0-9]+/Add.*": 24,
+    ".*/embeddings/.*": 12,
+    ".*layernorm.*": 4,
+    ".*/attention/o_proj/.*": 24
+  },
+  "high_precision": "fp32",
+  "quantize_seconds": 33.5,
+  "peak_ram_gb": 2.9,
+  "quantize_nodes": 96,
+  "dequantize_nodes": 96,
+  "total_nodes": 922
+}

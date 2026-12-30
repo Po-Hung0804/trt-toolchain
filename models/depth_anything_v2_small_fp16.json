@@ -1,0 +1,19 @@
+{
+  "engine": "models/depth_anything_v2_small_fp16.engine",
+  "onnx": "models/depth_anything_v2_small.onnx",
+  "precision": "fp16",
+  "imgsz": 518,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 1543,
+  "engine_layers": 185,
+  "engine_mb": 53.53,
+  "build_seconds": 35.2,
+  "tensorrt": "10.15.1.29",
+  "quantization": null
+}

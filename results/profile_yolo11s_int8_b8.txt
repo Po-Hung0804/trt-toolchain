@@ -1,0 +1,358 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.02 (build 269443099)
+PyTorch Version 2.11.0a0+eb65b36
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+&&&& RUNNING TensorRT.trtexec [TensorRT v101501] [b29] # trtexec --loadEngine=models/yolo11s_int8.engine --shapes=images:8x3x640x640 --dumpProfile --separateProfileRun --useSpinWait
+[12/25/2026-01:31:02] [I] TF32 is enabled by default. Add --noTF32 flag to further improve accuracy with some performance cost.
+[12/25/2026-01:31:02] [I] === Model Options ===
+[12/25/2026-01:31:02] [I] Format: *
+[12/25/2026-01:31:02] [I] Model: 
+[12/25/2026-01:31:02] [I] Output:
+[12/25/2026-01:31:02] [I] 
+[12/25/2026-01:31:02] [I] === System Options ===
+[12/25/2026-01:31:02] [I] Device: 0
+[12/25/2026-01:31:02] [I] DLACore: 
+[12/25/2026-01:31:02] [I] Plugins:
+[12/25/2026-01:31:02] [I] setPluginsToSerialize:
+[12/25/2026-01:31:02] [I] dynamicPlugins:
+[12/25/2026-01:31:02] [I] ignoreParsedPluginLibs: 0
+[12/25/2026-01:31:02] [I] 
+[12/25/2026-01:31:02] [I] === Inference Options ===
+[12/25/2026-01:31:02] [I] Batch: Explicit
+[12/25/2026-01:31:02] [I] Input inference shape : images=8x3x640x640
+[12/25/2026-01:31:02] [I] Iterations: 10
+[12/25/2026-01:31:02] [I] Duration: 3s (+ 200ms warm up)
+[12/25/2026-01:31:02] [I] Sleep time: 0ms
+[12/25/2026-01:31:02] [I] Idle time: 0ms
+[12/25/2026-01:31:02] [I] Inference Streams: 1
+[12/25/2026-01:31:02] [I] ExposeDMA: Disabled
+[12/25/2026-01:31:02] [I] Data transfers: Enabled
+[12/25/2026-01:31:02] [I] Spin-wait: Enabled
+[12/25/2026-01:31:02] [I] Multithreading: Disabled
+[12/25/2026-01:31:02] [I] CUDA Graph: Disabled
+[12/25/2026-01:31:02] [I] Separate profiling: Enabled
+[12/25/2026-01:31:02] [I] Time Deserialize: Disabled
+[12/25/2026-01:31:02] [I] Time Refit: Disabled
+[12/25/2026-01:31:02] [I] NVTX verbosity: 0
+[12/25/2026-01:31:02] [I] Persistent Cache Ratio: 0
+[12/25/2026-01:31:02] [I] Optimization Profile Index: 0
+[12/25/2026-01:31:02] [I] Weight Streaming Budget: 100.000000%
+[12/25/2026-01:31:02] [I] Inputs:
+[12/25/2026-01:31:02] [I] Debug Tensor Save Destinations:
+[12/25/2026-01:31:02] [I] Dump All Debug Tensor in Formats: 
+[12/25/2026-01:31:02] [I] === Reporting Options ===
+[12/25/2026-01:31:02] [I] Verbose: Disabled
+[12/25/2026-01:31:02] [I] Averages: 10 inferences
+[12/25/2026-01:31:02] [I] Percentiles: 90,95,99
+[12/25/2026-01:31:02] [I] Dump refittable layers:Disabled
+[12/25/2026-01:31:02] [I] Dump output: Disabled
+[12/25/2026-01:31:02] [I] Profile: Enabled
+[12/25/2026-01:31:02] [I] Export timing to JSON file: 
+[12/25/2026-01:31:02] [I] Export output to JSON file: 
+[12/25/2026-01:31:02] [I] Export profile to JSON file: 
+[12/25/2026-01:31:02] [I] 
+[12/25/2026-01:31:02] [I] === Device Information ===
+[12/25/2026-01:31:02] [I] Available Devices: 
+[12/25/2026-01:31:02] [I]   Device 0: "NVIDIA GeForce RTX 5050 Laptop GPU" UUID: GPU-abcae5d2-a4d3-679b-93e4-49b659b07d8c
+[12/25/2026-01:31:02] [I] Selected Device: NVIDIA GeForce RTX 5050 Laptop GPU
+[12/25/2026-01:31:02] [I] Selected Device ID: 0
+[12/25/2026-01:31:02] [I] Selected Device UUID: GPU-abcae5d2-a4d3-679b-93e4-49b659b07d8c
+[12/25/2026-01:31:02] [I] Compute Capability: 12.0
+[12/25/2026-01:31:02] [I] SMs: 20
+[12/25/2026-01:31:02] [I] Device Global Memory: 8150 MiB
+[12/25/2026-01:31:02] [I] Shared Memory per SM: 100 KiB
+[12/25/2026-01:31:02] [I] Memory Bus Width: 128 bits (ECC disabled)
+[12/25/2026-01:31:02] [I] Application Compute Clock Rate: 2.092 GHz
+[12/25/2026-01:31:02] [I] Application Memory Clock Rate: 12.001 GHz
+[12/25/2026-01:31:02] [I] 
+[12/25/2026-01:31:02] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/25/2026-01:31:02] [I] 
+[12/25/2026-01:31:02] [I] TensorRT version: 10.15.1
+[12/25/2026-01:31:02] [I] Loading standard plugins
+[12/25/2026-01:31:02] [I] [TRT] Loaded engine size: 12 MiB
+[12/25/2026-01:31:02] [I] Engine deserialized in 0.0260381 sec.
+[12/25/2026-01:31:02] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +150, now: CPU 0, GPU 159 (MiB)
+[12/25/2026-01:31:02] [I] Setting persistentCacheLimit to 0 bytes.
+[12/25/2026-01:31:02] [I] Set shape of input tensor images to: 8x3x640x640
+[12/25/2026-01:31:02] [I] Created execution context with device memory size: 150 MiB
+[12/25/2026-01:31:02] [I] Using random values for input images
+[12/25/2026-01:31:02] [I] Input binding for images with dimensions 8x3x640x640 is created.
+[12/25/2026-01:31:02] [I] Output binding for output0 with dimensions 8x84x8400 is created.
+[12/25/2026-01:31:02] [I] Starting inference
+[12/25/2026-01:31:05] [I] Warmup completed 11 queries over 200 ms
+[12/25/2026-01:31:05] [I] Timing trace has 164 queries over 3.04372 s
+[12/25/2026-01:31:05] [I] 
+[12/25/2026-01:31:05] [I] === Trace details ===
+[12/25/2026-01:31:05] [I] Trace averages of 10 runs:
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4572 ms - Host latency: 18.4085 ms (enqueue 1.11823 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4449 ms - Host latency: 18.3146 ms (enqueue 1.28846 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4695 ms - Host latency: 18.4003 ms (enqueue 1.33976 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4646 ms - Host latency: 18.4042 ms (enqueue 1.13407 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4699 ms - Host latency: 18.425 ms (enqueue 1.26961 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4733 ms - Host latency: 18.3288 ms (enqueue 1.43789 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4561 ms - Host latency: 18.3268 ms (enqueue 1.09235 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.7309 ms - Host latency: 18.7302 ms (enqueue 1.14637 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4527 ms - Host latency: 18.3684 ms (enqueue 1.32177 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4638 ms - Host latency: 18.3099 ms (enqueue 1.22875 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.455 ms - Host latency: 18.3043 ms (enqueue 1.13218 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4687 ms - Host latency: 18.3856 ms (enqueue 1.26301 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4554 ms - Host latency: 18.4516 ms (enqueue 1.01262 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4572 ms - Host latency: 18.5015 ms (enqueue 1.14678 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4783 ms - Host latency: 18.4533 ms (enqueue 1.08313 ms)
+[12/25/2026-01:31:05] [I] Average on 10 runs - GPU latency: 14.4723 ms - Host latency: 18.3637 ms (enqueue 1.24165 ms)
+[12/25/2026-01:31:05] [I] 
+[12/25/2026-01:31:05] [I] === Performance summary ===
+[12/25/2026-01:31:05] [I] Throughput: 53.8815 qps
+[12/25/2026-01:31:05] [I] Latency: min = 17.7947 ms, max = 21.4303 ms, mean = 18.4046 ms, median = 18.3754 ms, percentile(90%) = 18.7373 ms, percentile(95%) = 18.826 ms, percentile(99%) = 18.9316 ms
+[12/25/2026-01:31:05] [I] Enqueue Time: min = 0.904541 ms, max = 2.22217 ms, mean = 1.20028 ms, median = 1.14282 ms, percentile(90%) = 1.40381 ms, percentile(95%) = 1.78149 ms, percentile(99%) = 2.16858 ms
+[12/25/2026-01:31:05] [I] H2D Latency: min = 2.05688 ms, max = 3.30396 ms, mean = 2.71859 ms, median = 2.73914 ms, percentile(90%) = 3.01367 ms, percentile(95%) = 3.03784 ms, percentile(99%) = 3.25806 ms
+[12/25/2026-01:31:05] [I] GPU Compute Time: min = 14.4051 ms, max = 17.0487 ms, mean = 14.4794 ms, median = 14.4567 ms, percentile(90%) = 14.5038 ms, percentile(95%) = 14.5242 ms, percentile(99%) = 14.5627 ms
+[12/25/2026-01:31:05] [I] D2H Latency: min = 1.00232 ms, max = 1.44263 ms, mean = 1.2066 ms, median = 1.16309 ms, percentile(90%) = 1.33179 ms, percentile(95%) = 1.36475 ms, percentile(99%) = 1.40564 ms
+[12/25/2026-01:31:05] [I] Total Host Walltime: 3.04372 s
+[12/25/2026-01:31:05] [I] Total GPU Compute Time: 2.37463 s
+[12/25/2026-01:31:05] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/25/2026-01:31:05] [I] 
+[12/25/2026-01:31:07] [I] 
+[12/25/2026-01:31:07] [I] === Profile (159 iterations ) ===
+[12/25/2026-01:31:07] [I]    Time(ms)     Avg.(ms)   Median(ms)   Time(%)   Layer
+[12/25/2026-01:31:07] [I]        0.24       0.0015       0.0015       0.0   __mye13368_0_myl0_0
+[12/25/2026-01:31:07] [I]      192.37       1.2099       1.2083       7.8   __myl_CastMulMinMaxRounReplConcReshMoveCast_myl0_1
+[12/25/2026-01:31:07] [I]      100.02       0.6291       0.6289       4.0   /m/model.0/conv/Conv_myl0_2
+[12/25/2026-01:31:07] [I]       31.41       0.1976       0.1972       1.3   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_3
+[12/25/2026-01:31:07] [I]       26.74       0.1682       0.1678       1.1   /m/model.1/conv/Conv_myl0_4
+[12/25/2026-01:31:07] [I]       23.41       0.1472       0.1478       0.9   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_5
+[12/25/2026-01:31:07] [I]       12.97       0.0816       0.0815       0.5   /m/model.2/cv1/conv/Conv_myl0_6
+[12/25/2026-01:31:07] [I]       50.98       0.3206       0.3203       2.1   __myl_MoveReshSiluMulMinMaxRounCastSlicReshMoveSlic_myl0_7
+[12/25/2026-01:31:07] [I]       19.51       0.1227       0.1226       0.8   /m/model.2/m.0/cv1/conv/Conv_myl0_8
+[12/25/2026-01:31:07] [I]        5.63       0.0354       0.0354       0.2   __myl_MoveReshSlicSiluMulMinMaxRounReplConcReshMoveCast_myl0_9
+[12/25/2026-01:31:07] [I]       19.39       0.1220       0.1223       0.8   /m/model.2/m.0/cv2/conv/Conv_myl0_10
+[12/25/2026-01:31:07] [I]       85.71       0.5391       0.5392       3.5   __myl_CastMulMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCastConcReshMove_myl0_11
+[12/25/2026-01:31:07] [I]       33.26       0.2092       0.2091       1.3   /m/model.2/cv2/conv/Conv_myl0_12
+[12/25/2026-01:31:07] [I]       41.76       0.2626       0.2627       1.7   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_13
+[12/25/2026-01:31:07] [I]       29.50       0.1855       0.1858       1.2   /m/model.3/conv/Conv_myl0_14
+[12/25/2026-01:31:07] [I]       10.93       0.0687       0.0683       0.4   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_15
+[12/25/2026-01:31:07] [I]        7.14       0.0449       0.0448       0.3   /m/model.4/cv1/conv/Conv_myl0_16
+[12/25/2026-01:31:07] [I]       24.39       0.1534       0.1540       1.0   __myl_MoveReshSiluMulMinMaxRounCastSlicReshMoveSlic_myl0_17
+[12/25/2026-01:31:07] [I]        7.89       0.0496       0.0495       0.3   /m/model.4/m.0/cv1/conv/Conv_myl0_18
+[12/25/2026-01:31:07] [I]        1.82       0.0114       0.0109       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_19
+[12/25/2026-01:31:07] [I]        6.04       0.0380       0.0386       0.2   /m/model.4/m.0/cv2/conv/Conv_myl0_20
+[12/25/2026-01:31:07] [I]       36.30       0.2283       0.2276       1.5   __myl_CastMulMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCastConcReshMove_myl0_21
+[12/25/2026-01:31:07] [I]       15.77       0.0992       0.0996       0.6   /m/model.4/cv2/conv/Conv_myl0_22
+[12/25/2026-01:31:07] [I]       43.55       0.2739       0.2733       1.8   __myl_MoveReshSiluMulMinMaxRounCast_myl0_23
+[12/25/2026-01:31:07] [I]       42.75       0.2689       0.2689       1.7   __myl_MoveReshMove_myl0_24
+[12/25/2026-01:31:07] [I]       27.71       0.1743       0.1742       1.1   /m/model.5/conv/Conv_myl0_25
+[12/25/2026-01:31:07] [I]        5.76       0.0362       0.0356       0.2   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_26
+[12/25/2026-01:31:07] [I]        5.52       0.0347       0.0346       0.2   /m/model.6/cv1/conv/Conv_myl0_27
+[12/25/2026-01:31:07] [I]       17.09       0.1075       0.1070       0.7   __myl_MoveReshSiluMulMinMaxRounCastSlic_myl0_28
+[12/25/2026-01:31:07] [I]        3.99       0.0251       0.0251       0.2   __myl_MoveReshMove_myl0_29
+[12/25/2026-01:31:07] [I]        2.78       0.0175       0.0180       0.1   /m/model.6/m.0/cv2/conv/Conv+/m/model.6/m.0/cv1/conv/Conv_myl0_30
+[12/25/2026-01:31:07] [I]        5.75       0.0362       0.0359       0.2   __myl_MoveResh_myl0_31
+[12/25/2026-01:31:07] [I]        3.74       0.0235       0.0210       0.2   __myl_SiluReshMoveMulMinMaxRounCast_myl0_32
+[12/25/2026-01:31:07] [I]        3.84       0.0242       0.0204       0.2   /m/model.6/m.0/m/m.0/cv1/conv/Conv_myl0_33
+[12/25/2026-01:31:07] [I]        2.92       0.0184       0.0148       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_34
+[12/25/2026-01:31:07] [I]        4.70       0.0296       0.0205       0.2   /m/model.6/m.0/m/m.0/cv2/conv/Conv_myl0_35
+[12/25/2026-01:31:07] [I]        3.57       0.0225       0.0190       0.1   __myl_CastMulMoveReshSiluReshMoveMulMinMaxRounCastCastMulAddMulMinMaxRounCast_myl0_36
+[12/25/2026-01:31:07] [I]        3.88       0.0244       0.0204       0.2   /m/model.6/m.0/m/m.1/cv1/conv/Conv_myl0_37
+[12/25/2026-01:31:07] [I]        3.24       0.0204       0.0148       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_38
+[12/25/2026-01:31:07] [I]        4.34       0.0273       0.0205       0.2   /m/model.6/m.0/m/m.1/cv2/conv/Conv_myl0_39
+[12/25/2026-01:31:07] [I]        5.73       0.0361       0.0334       0.2   __myl_CastMulMoveReshMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCast_myl0_40
+[12/25/2026-01:31:07] [I]        1.71       0.0107       0.0085       0.1   __myl_SiluMulMinMaxRounCast_myl0_41
+[12/25/2026-01:31:07] [I]        4.30       0.0271       0.0253       0.2   __myl_ReshMove_myl0_42
+[12/25/2026-01:31:07] [I]        3.38       0.0213       0.0203       0.1   /m/model.6/m.0/cv3/conv/Conv_myl0_43
+[12/25/2026-01:31:07] [I]        2.68       0.0168       0.0082       0.1   __myl_Slic_myl0_44
+[12/25/2026-01:31:07] [I]        5.91       0.0372       0.0362       0.2   __myl_MoveReshSiluMulMinMaxRounCast_myl0_45
+[12/25/2026-01:31:07] [I]       12.10       0.0761       0.0740       0.5   __myl_ReshMove_myl0_46
+[12/25/2026-01:31:07] [I]        7.15       0.0450       0.0449       0.3   /m/model.6/cv2/conv/Conv_myl0_47
+[12/25/2026-01:31:07] [I]       11.51       0.0724       0.0723       0.5   __myl_MoveReshSiluMulMinMaxRounCast_myl0_48
+[12/25/2026-01:31:07] [I]        6.93       0.0436       0.0436       0.3   __myl_MoveReshMove_myl0_49
+[12/25/2026-01:31:07] [I]       15.21       0.0956       0.0958       0.6   /m/model.7/conv/Conv_myl0_50
+[12/25/2026-01:31:07] [I]        3.41       0.0214       0.0209       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_51
+[12/25/2026-01:31:07] [I]        5.20       0.0327       0.0326       0.2   /m/model.8/cv1/conv/Conv_myl0_52
+[12/25/2026-01:31:07] [I]        5.14       0.0323       0.0326       0.2   __myl_MoveReshSiluMulMinMaxRounCastSlic_myl0_53
+[12/25/2026-01:31:07] [I]        2.31       0.0145       0.0140       0.1   __myl_MoveReshMove_myl0_54
+[12/25/2026-01:31:07] [I]        2.62       0.0165       0.0140       0.1   /m/model.8/m.0/cv2/conv/Conv+/m/model.8/m.0/cv1/conv/Conv_myl0_55
+[12/25/2026-01:31:07] [I]        3.37       0.0212       0.0172       0.1   __myl_MoveResh_myl0_56
+[12/25/2026-01:31:07] [I]        4.90       0.0308       0.0338       0.2   __myl_SiluReshMoveMulMinMaxRounCast_myl0_57
+[12/25/2026-01:31:07] [I]        4.05       0.0255       0.0182       0.2   /m/model.8/m.0/m/m.0/cv1/conv/Conv_myl0_58
+[12/25/2026-01:31:07] [I]        2.99       0.0188       0.0110       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_59
+[12/25/2026-01:31:07] [I]        5.45       0.0343       0.0213       0.2   /m/model.8/m.0/m/m.0/cv2/conv/Conv_myl0_60
+[12/25/2026-01:31:07] [I]        3.08       0.0194       0.0122       0.1   __myl_CastMulMoveReshSiluReshMoveMulMinMaxRounCastCastMulAddMulMinMaxRounCast_myl0_61
+[12/25/2026-01:31:07] [I]        4.18       0.0263       0.0183       0.2   /m/model.8/m.0/m/m.1/cv1/conv/Conv_myl0_62
+[12/25/2026-01:31:07] [I]        2.54       0.0160       0.0109       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_63
+[12/25/2026-01:31:07] [I]        4.48       0.0282       0.0185       0.2   /m/model.8/m.0/m/m.1/cv2/conv/Conv_myl0_64
+[12/25/2026-01:31:07] [I]        3.81       0.0239       0.0185       0.2   __myl_CastMulMoveReshMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCast_myl0_65
+[12/25/2026-01:31:07] [I]        3.73       0.0234       0.0112       0.2   __myl_SiluMulMinMaxRounCast_myl0_66
+[12/25/2026-01:31:07] [I]        2.88       0.0181       0.0133       0.1   __myl_ReshMove_myl0_67
+[12/25/2026-01:31:07] [I]        4.68       0.0294       0.0244       0.2   /m/model.8/m.0/cv3/conv/Conv_myl0_68
+[12/25/2026-01:31:07] [I]        3.09       0.0194       0.0086       0.1   __myl_Slic_myl0_69
+[12/25/2026-01:31:07] [I]        3.99       0.0251       0.0189       0.2   __myl_MoveReshSiluMulMinMaxRounCast_myl0_70
+[12/25/2026-01:31:07] [I]        6.69       0.0421       0.0385       0.3   __myl_ReshMove_myl0_71
+[12/25/2026-01:31:07] [I]        6.43       0.0405       0.0392       0.3   /m/model.8/cv2/conv/Conv_myl0_72
+[12/25/2026-01:31:07] [I]        3.37       0.0212       0.0211       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_73
+[12/25/2026-01:31:07] [I]        4.23       0.0266       0.0180       0.2   /m/model.9/cv1/conv/Conv_myl0_74
+[12/25/2026-01:31:07] [I]        2.60       0.0164       0.0150       0.1   __myl_MoveReshSiluMulMinMaxRounCast_myl0_75
+[12/25/2026-01:31:07] [I]        6.01       0.0378       0.0208       0.2   __mye34270_pooling_myl0_76
+[12/25/2026-01:31:07] [I]        4.20       0.0264       0.0203       0.2   __mye34292_pooling_myl0_77
+[12/25/2026-01:31:07] [I]        2.65       0.0167       0.0088       0.1   __myl_CastMul_myl0_78
+[12/25/2026-01:31:07] [I]        5.91       0.0372       0.0339       0.2   /m/model.9/m_2/MaxPool_myl0_79
+[12/25/2026-01:31:07] [I]        2.61       0.0164       0.0102       0.1   __myl_MulMinMaxRounCast_myl0_80
+[12/25/2026-01:31:07] [I]        6.44       0.0405       0.0357       0.3   __myl_MoveReshMove_myl0_81
+[12/25/2026-01:31:07] [I]        7.79       0.0490       0.0490       0.3   /m/model.9/cv2/conv/Conv_myl0_82
+[12/25/2026-01:31:07] [I]        4.69       0.0295       0.0209       0.2   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_83
+[12/25/2026-01:31:07] [I]        4.89       0.0308       0.0307       0.2   /m/model.10/cv1/conv/Conv_myl0_84
+[12/25/2026-01:31:07] [I]        3.74       0.0235       0.0232       0.2   __myl_MoveReshSiluMulMinMaxRounCastSlicReshMoveMulMinMaxRounCastSlic_myl0_85
+[12/25/2026-01:31:07] [I]        4.08       0.0256       0.0225       0.2   /m/model.10/m/m.0/attn/qkv/conv/Conv_myl0_86
+[12/25/2026-01:31:07] [I]        9.43       0.0593       0.0579       0.4   __myl_MoveReshMulMinMaxRounCastReshMulMinMaxRounCastReshSlicSlic_myl0_87
+[12/25/2026-01:31:07] [I]        1.77       0.0111       0.0105       0.1   __myl_SlicMulMulMinMaxRounCastTran_myl0_88
+[12/25/2026-01:31:07] [I]        6.21       0.0390       0.0389       0.3   __myl_FcCast_myl0_89
+[12/25/2026-01:31:07] [I]        8.57       0.0539       0.0538       0.3   __myl_ReshMaxrSubExpSum_myl0_90
+[12/25/2026-01:31:07] [I]        3.47       0.0218       0.0208       0.1   __myl_DivMulMulMinMaxRounCastTran_myl0_91
+[12/25/2026-01:31:07] [I]        3.23       0.0203       0.0202       0.1   /m/model.10/m/m.0/attn/MatMul_1_myl0_92
+[12/25/2026-01:31:07] [I]        2.10       0.0132       0.0128       0.1   __myl_MoveReshMove_myl0_93
+[12/25/2026-01:31:07] [I]       12.75       0.0802       0.0636       0.5   /m/model.10/m/m.0/attn/pe/conv/Conv_myl0_94
+[12/25/2026-01:31:07] [I]        3.99       0.0251       0.0251       0.2   __myl_ReshMoveMulCastAddMoveReshMoveCastMulAddMulMinMaxRounCast_myl0_95
+[12/25/2026-01:31:07] [I]        2.64       0.0166       0.0162       0.1   /m/model.10/m/m.0/attn/proj/conv/Conv_myl0_96
+[12/25/2026-01:31:07] [I]        3.56       0.0224       0.0223       0.1   /m/model.10/m/m.0/ffn/ffn.0/conv/Conv_myl0_97
+[12/25/2026-01:31:07] [I]        4.90       0.0308       0.0233       0.2   __myl_MoveReshSiluMulMinMaxRounCast_myl0_98
+[12/25/2026-01:31:07] [I]        3.66       0.0230       0.0129       0.1   __myl_MoveReshMove_myl0_99
+[12/25/2026-01:31:07] [I]        3.00       0.0189       0.0177       0.1   /m/model.10/m/m.0/ffn/ffn.1/conv/Conv_myl0_100
+[12/25/2026-01:31:07] [I]        2.38       0.0150       0.0089       0.1   __myl_Tran_myl0_101
+[12/25/2026-01:31:07] [I]        7.57       0.0476       0.0522       0.3   __myl_ReshMove_myl0_102
+[12/25/2026-01:31:07] [I]        5.87       0.0369       0.0337       0.2   /m/model.10/cv2/conv/Conv_myl0_103
+[12/25/2026-01:31:07] [I]        3.77       0.0237       0.0230       0.2   __myl_MoveReshSiluMulMinMaxRounCast_myl0_104
+[12/25/2026-01:31:07] [I]       21.74       0.1367       0.1362       0.9   __myl_CastMulIotaMulFlooMaxMinCastReshReplReshReshReplReshConcMulMinMaxRounCastGath_myl0_105
+[12/25/2026-01:31:07] [I]       22.37       0.1407       0.1402       0.9   __myl_ReshMove_myl0_106
+[12/25/2026-01:31:07] [I]       11.36       0.0715       0.0714       0.5   /m/model.13/cv1/conv/Conv_myl0_107
+[12/25/2026-01:31:07] [I]       12.12       0.0762       0.0764       0.5   __myl_MoveReshSiluMulMinMaxRounCastSlicReshMoveSlic_myl0_108
+[12/25/2026-01:31:07] [I]        5.09       0.0320       0.0322       0.2   /m/model.13/m.0/cv1/conv/Conv_myl0_109
+[12/25/2026-01:31:07] [I]        2.35       0.0148       0.0147       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_110
+[12/25/2026-01:31:07] [I]        5.22       0.0328       0.0327       0.2   /m/model.13/m.0/cv2/conv/Conv_myl0_111
+[12/25/2026-01:31:07] [I]       18.19       0.1144       0.1133       0.7   __myl_CastMulMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCastConcReshMove_myl0_112
+[12/25/2026-01:31:07] [I]        7.16       0.0450       0.0448       0.3   /m/model.13/cv2/conv/Conv_myl0_113
+[12/25/2026-01:31:07] [I]       11.50       0.0723       0.0723       0.5   __myl_MoveReshSiluMulMinMaxRounCast_myl0_114
+[12/25/2026-01:31:07] [I]       41.79       0.2628       0.2627       1.7   __myl_CastMulIotaMulFlooMaxMinCastReshReplReshReshReplReshConcMulMinMaxRounCastGath_myl0_115
+[12/25/2026-01:31:07] [I]       84.80       0.5334       0.5331       3.4   __myl_ReshMove_myl0_116
+[12/25/2026-01:31:07] [I]       20.66       0.1300       0.1294       0.8   /m/model.16/cv1/conv/Conv_myl0_117
+[12/25/2026-01:31:07] [I]       25.23       0.1587       0.1583       1.0   __myl_MoveReshSiluMulMinMaxRounCastSlicReshMoveSlic_myl0_118
+[12/25/2026-01:31:07] [I]        8.00       0.0503       0.0506       0.3   /m/model.16/m.0/cv1/conv/Conv_myl0_119
+[12/25/2026-01:31:07] [I]        1.88       0.0118       0.0123       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_120
+[12/25/2026-01:31:07] [I]        6.16       0.0387       0.0388       0.2   /m/model.16/m.0/cv2/conv/Conv_myl0_121
+[12/25/2026-01:31:07] [I]       36.44       0.2292       0.2276       1.5   __myl_CastMulMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCastConcReshMove_myl0_122
+[12/25/2026-01:31:07] [I]        8.28       0.0521       0.0517       0.3   /m/model.16/cv2/conv/Conv_myl0_123
+[12/25/2026-01:31:07] [I]       18.36       0.1155       0.1153       0.7   __myl_MoveReshSiluReshMoveMulMinMaxRounMoveReshReshMoveCastMoveReshReshMove_myl0_124
+[12/25/2026-01:31:07] [I]        8.52       0.0536       0.0535       0.3   /m/model.17/conv/Conv_myl0_125
+[12/25/2026-01:31:07] [I]        5.67       0.0357       0.0354       0.2   __myl_MoveReshSiluMulMinMaxRounCast_myl0_126
+[12/25/2026-01:31:07] [I]       11.68       0.0735       0.0739       0.5   __myl_ReshMove_myl0_127
+[12/25/2026-01:31:07] [I]        7.31       0.0460       0.0452       0.3   /m/model.19/cv1/conv/Conv_myl0_128
+[12/25/2026-01:31:07] [I]       12.12       0.0762       0.0762       0.5   __myl_MoveReshSiluMulMinMaxRounCastSlicReshMoveSlic_myl0_129
+[12/25/2026-01:31:07] [I]        5.05       0.0318       0.0313       0.2   /m/model.19/m.0/cv1/conv/Conv_myl0_130
+[12/25/2026-01:31:07] [I]        2.34       0.0147       0.0146       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_131
+[12/25/2026-01:31:07] [I]        5.20       0.0327       0.0327       0.2   /m/model.19/m.0/cv2/conv/Conv_myl0_132
+[12/25/2026-01:31:07] [I]       18.43       0.1159       0.1136       0.7   __myl_CastMulMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCastConcReshMove_myl0_133
+[12/25/2026-01:31:07] [I]        7.14       0.0449       0.0450       0.3   /m/model.19/cv2/conv/Conv_myl0_134
+[12/25/2026-01:31:07] [I]       15.10       0.0950       0.0948       0.6   __myl_MoveReshSiluReshMoveMulMinMaxRounMoveReshReshMoveCastMoveReshMoveReshReshMoveMove_myl0_135
+[12/25/2026-01:31:07] [I]        8.22       0.0517       0.0516       0.3   /m/model.20/conv/Conv_myl0_136
+[12/25/2026-01:31:07] [I]        2.07       0.0130       0.0122       0.1   __myl_SiluMulMinMaxRounCast_myl0_137
+[12/25/2026-01:31:07] [I]        6.02       0.0378       0.0378       0.2   __myl_ReshMove_myl0_138
+[12/25/2026-01:31:07] [I]        6.26       0.0394       0.0392       0.3   /m/model.22/cv1/conv/Conv_myl0_139
+[12/25/2026-01:31:07] [I]        5.28       0.0332       0.0329       0.2   __myl_MoveReshSiluMulMinMaxRounCastSlic_myl0_140
+[12/25/2026-01:31:07] [I]        2.22       0.0139       0.0144       0.1   __myl_MoveReshMove_myl0_141
+[12/25/2026-01:31:07] [I]        2.26       0.0142       0.0140       0.1   /m/model.22/m.0/cv2/conv/Conv+/m/model.22/m.0/cv1/conv/Conv_myl0_142
+[12/25/2026-01:31:07] [I]        3.20       0.0201       0.0172       0.1   __myl_MoveResh_myl0_143
+[12/25/2026-01:31:07] [I]        5.31       0.0334       0.0367       0.2   __myl_SiluReshMoveMulMinMaxRounCast_myl0_144
+[12/25/2026-01:31:07] [I]        4.06       0.0255       0.0184       0.2   /m/model.22/m.0/m/m.0/cv1/conv/Conv_myl0_145
+[12/25/2026-01:31:07] [I]        3.23       0.0203       0.0110       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_146
+[12/25/2026-01:31:07] [I]        5.26       0.0331       0.0188       0.2   /m/model.22/m.0/m/m.0/cv2/conv/Conv_myl0_147
+[12/25/2026-01:31:07] [I]        3.61       0.0227       0.0124       0.1   __myl_CastMulMoveReshSiluReshMoveMulMinMaxRounCastCastMulAddMulMinMaxRounCast_myl0_148
+[12/25/2026-01:31:07] [I]        4.13       0.0260       0.0185       0.2   /m/model.22/m.0/m/m.1/cv1/conv/Conv_myl0_149
+[12/25/2026-01:31:07] [I]        3.14       0.0197       0.0110       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_150
+[12/25/2026-01:31:07] [I]        4.43       0.0278       0.0186       0.2   /m/model.22/m.0/m/m.1/cv2/conv/Conv_myl0_151
+[12/25/2026-01:31:07] [I]        4.43       0.0279       0.0187       0.2   __myl_CastMulMoveReshMoveReshSiluMulMinMaxRounCastCastMulAddMulMinMaxRounCast_myl0_152
+[12/25/2026-01:31:07] [I]        3.79       0.0238       0.0112       0.2   __myl_SiluMulMinMaxRounCast_myl0_153
+[12/25/2026-01:31:07] [I]        2.87       0.0181       0.0136       0.1   __myl_ReshMove_myl0_154
+[12/25/2026-01:31:07] [I]        4.13       0.0260       0.0147       0.2   /m/model.22/m.0/cv3/conv/Conv_myl0_155
+[12/25/2026-01:31:07] [I]        3.44       0.0216       0.0091       0.1   __myl_Slic_myl0_156
+[12/25/2026-01:31:07] [I]        4.19       0.0264       0.0193       0.2   __myl_MoveReshSiluMulMinMaxRounCast_myl0_157
+[12/25/2026-01:31:07] [I]        6.96       0.0438       0.0385       0.3   __myl_ReshMove_myl0_158
+[12/25/2026-01:31:07] [I]        6.41       0.0403       0.0393       0.3   /m/model.22/cv2/conv/Conv_myl0_159
+[12/25/2026-01:31:07] [I]        5.84       0.0367       0.0370       0.2   __myl_MoveReshSiluMulMinMaxRounCastMoveReshMove_myl0_160
+[12/25/2026-01:31:07] [I]       19.83       0.1247       0.1250       0.8   /m/model.23/cv3.2/cv3.2.0/cv3.2.0.0/conv/Conv_myl0_161
+[12/25/2026-01:31:07] [I]        4.88       0.0307       0.0309       0.2   __myl_MulCastAddSiluReshMoveMulMinMaxRounCast_myl0_162
+[12/25/2026-01:31:07] [I]        2.59       0.0163       0.0163       0.1   /m/model.23/cv3.2/cv3.2.0/cv3.2.0.1/conv/Conv_myl0_163
+[12/25/2026-01:31:07] [I]        1.72       0.0108       0.0108       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_164
+[12/25/2026-01:31:07] [I]        6.29       0.0396       0.0348       0.3   /m/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv_myl0_165
+[12/25/2026-01:31:07] [I]        3.02       0.0190       0.0129       0.1   __myl_MulCastAddSiluReshMoveMulMinMaxRounCast_myl0_166
+[12/25/2026-01:31:07] [I]        2.40       0.0151       0.0098       0.1   /m/model.23/cv3.2/cv3.2.1/cv3.2.1.1/conv/Conv_myl0_167
+[12/25/2026-01:31:07] [I]        2.66       0.0167       0.0110       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_168
+[12/25/2026-01:31:07] [I]        5.77       0.0363       0.0361       0.2   /m/model.23/cv3.2/cv3.2.2/Conv_myl0_169
+[12/25/2026-01:31:07] [I]        2.22       0.0139       0.0103       0.1   __myl_MoveReshSlic_myl0_170
+[12/25/2026-01:31:07] [I]        7.42       0.0466       0.0397       0.3   /m/model.23/cv2.2/cv2.2.0/conv/Conv_myl0_171
+[12/25/2026-01:31:07] [I]        1.44       0.0091       0.0083       0.1   __myl_SiluMulMinReshMoveMaxRounCast_myl0_172
+[12/25/2026-01:31:07] [I]        2.22       0.0140       0.0099       0.1   /m/model.23/cv2.2/cv2.2.1/conv/Conv_myl0_173
+[12/25/2026-01:31:07] [I]        1.52       0.0095       0.0069       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_174
+[12/25/2026-01:31:07] [I]        5.64       0.0355       0.0348       0.2   /m/model.23/cv2.2/cv2.2.2/Conv_myl0_175
+[12/25/2026-01:31:07] [I]        1.67       0.0105       0.0089       0.1   __myl_MoveResh_myl0_176
+[12/25/2026-01:31:07] [I]       10.01       0.0630       0.0552       0.4   /m/model.23/cv2.1/cv2.1.0/conv/Conv_myl0_177
+[12/25/2026-01:31:07] [I]        2.36       0.0149       0.0148       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_178
+[12/25/2026-01:31:07] [I]        3.27       0.0206       0.0201       0.1   /m/model.23/cv2.1/cv2.1.1/conv/Conv_myl0_179
+[12/25/2026-01:31:07] [I]        2.60       0.0164       0.0149       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_180
+[12/25/2026-01:31:07] [I]        5.30       0.0333       0.0152       0.2   /m/model.23/cv2.1/cv2.1.2/Conv_myl0_181
+[12/25/2026-01:31:07] [I]        3.73       0.0235       0.0197       0.2   __myl_MoveResh_myl0_182
+[12/25/2026-01:31:07] [I]       17.09       0.1075       0.1007       0.7   /m/model.23/cv2.0/cv2.0.0/conv/Conv_myl0_183
+[12/25/2026-01:31:07] [I]        6.52       0.0410       0.0412       0.3   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_184
+[12/25/2026-01:31:07] [I]        9.06       0.0570       0.0572       0.4   /m/model.23/cv2.0/cv2.0.1/conv/Conv_myl0_185
+[12/25/2026-01:31:07] [I]        6.30       0.0396       0.0395       0.3   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_186
+[12/25/2026-01:31:07] [I]        3.36       0.0211       0.0207       0.1   /m/model.23/cv2.0/cv2.0.2/Conv_myl0_187
+[12/25/2026-01:31:07] [I]       11.52       0.0725       0.0725       0.5   __myl_MoveResh_myl0_188
+[12/25/2026-01:31:07] [I]       24.07       0.1514       0.1516       1.0   __myl_ConcReshTranMaxrSubExpSum_myl0_189
+[12/25/2026-01:31:07] [I]        5.67       0.0357       0.0354       0.2   __myl_DivMulMulMinMaxRounReplConcReshMoveCast_myl0_190
+[12/25/2026-01:31:07] [I]       11.46       0.0721       0.0721       0.5   /m/model.23/dfl/conv/Conv_myl0_191
+[12/25/2026-01:31:07] [I]        1.68       0.0106       0.0104       0.1   __myl_MoveReshSlic_myl0_192
+[12/25/2026-01:31:07] [I]       46.63       0.2933       0.2929       1.9   /m/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv_myl0_193
+[12/25/2026-01:31:07] [I]       13.09       0.0823       0.0823       0.5   __myl_MulCastAddSiluReshMoveMulMinMaxRounCast_myl0_194
+[12/25/2026-01:31:07] [I]        3.25       0.0204       0.0204       0.1   /m/model.23/cv3.1/cv3.1.0/cv3.1.0.1/conv/Conv_myl0_195
+[12/25/2026-01:31:07] [I]        3.94       0.0248       0.0251       0.2   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_196
+[12/25/2026-01:31:07] [I]       24.00       0.1509       0.1497       1.0   /m/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv_myl0_197
+[12/25/2026-01:31:07] [I]        6.84       0.0430       0.0432       0.3   __myl_MulCastAddSiluReshMoveMulMinMaxRounCast_myl0_198
+[12/25/2026-01:31:07] [I]        2.97       0.0187       0.0185       0.1   /m/model.23/cv3.1/cv3.1.1/cv3.1.1.1/conv/Conv_myl0_199
+[12/25/2026-01:31:07] [I]        3.36       0.0211       0.0211       0.1   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_200
+[12/25/2026-01:31:07] [I]        2.80       0.0176       0.0148       0.1   /m/model.23/cv3.1/cv3.1.2/Conv_myl0_201
+[12/25/2026-01:31:07] [I]        6.62       0.0416       0.0236       0.3   __myl_MoveReshSlic_myl0_202
+[12/25/2026-01:31:07] [I]       93.81       0.5900       0.5887       3.8   /m/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv_myl0_203
+[12/25/2026-01:31:07] [I]       25.17       0.1583       0.1582       1.0   __myl_MulCastAddSiluReshMoveMulMinMaxRounCast_myl0_204
+[12/25/2026-01:31:07] [I]        7.11       0.0447       0.0450       0.3   /m/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv_myl0_205
+[12/25/2026-01:31:07] [I]       12.86       0.0809       0.0805       0.5   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_206
+[12/25/2026-01:31:07] [I]       93.56       0.5884       0.5882       3.8   /m/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv_myl0_207
+[12/25/2026-01:31:07] [I]       25.16       0.1582       0.1582       1.0   __myl_MulCastAddSiluReshMoveMulMinMaxRounCast_myl0_208
+[12/25/2026-01:31:07] [I]        7.09       0.0446       0.0449       0.3   /m/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv_myl0_209
+[12/25/2026-01:31:07] [I]       11.12       0.0699       0.0701       0.4   __myl_MoveReshSiluReshMoveMulMinMaxRounCast_myl0_210
+[12/25/2026-01:31:07] [I]        8.29       0.0521       0.0452       0.3   /m/model.23/cv3.0/cv3.0.2/Conv_myl0_211
+[12/25/2026-01:31:07] [I]       14.14       0.0889       0.0887       0.6   __myl_MoveReshSlic_myl0_212
+[12/25/2026-01:31:07] [I]        8.84       0.0556       0.0559       0.4   __myl_ConcSigmSlicSlicAddSubSubAddMulConcMulConcCast_myl0_213
+[12/25/2026-01:31:07] [I]     2479.97      15.5973      15.5213     100.0   Total
+[12/25/2026-01:31:07] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v101501] [b29] # trtexec --loadEngine=models/yolo11s_int8.engine --shapes=images:8x3x640x640 --dumpProfile --separateProfileRun --useSpinWait

@@ -9,8 +9,9 @@ from pathlib import Path
 
 ROW = re.compile(r"\]\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\S.*)$")
 MOVE_OPS = {"Move", "Resh", "Slic", "Tran", "Repl", "Copy", "Conc"}
-CATEGORIES = ["convolution", "quantize (fused pointwise)", "other pointwise", "data movement",
-              "reformat", "other"]
+# Quantize steps and activations share one row: TensorRT fuses them into the same kernels, so a
+# "quantize" row would also count the SiLU inside those kernels.
+CATEGORIES = ["convolution", "pointwise incl. quantize", "data movement", "reformat", "other"]
 
 def classify(name):
     if "Reformatting" in name or "reformat" in name.lower():
@@ -18,11 +19,9 @@ def classify(name):
     if name.startswith("__myl_"):
         body = re.sub(r"_myl\d+_\d+$", "", name[len("__myl_"):])
         ops = re.findall(r"[A-Z][a-z]*", body)
-        if "Roun" in ops:
-            return "quantize (fused pointwise)"
         if ops and set(ops) <= MOVE_OPS:
             return "data movement"
-        return "other pointwise"
+        return "pointwise incl. quantize"
     if "conv" in name.lower():
         return "convolution"
     return "other"

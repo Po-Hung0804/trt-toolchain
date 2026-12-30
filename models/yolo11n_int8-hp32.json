@@ -13,6 +13,21 @@
   "onnx_nodes": 1867,
   "engine_layers": 218,
   "engine_mb": 5.81,
-  "build_seconds": 25.3,
-  "tensorrt": "10.15.1.29"
+  "build_seconds": 22.0,
+  "tensorrt": "10.15.1.29",
+  "quantization": {
+    "source": "models/yolo11n.onnx",
+    "onnx": "models/yolo11n_int8-hp32.onnx",
+    "method": "entropy",
+    "num_calib": 256,
+    "calib_images_served": 256,
+    "calib_list": "data/coco/splits/calib.txt",
+    "excluded": {},
+    "high_precision": "fp32",
+    "quantize_seconds": 94.3,
+    "quantized_convs": 88,
+    "quantize_nodes": 189,
+    "dequantize_nodes": 189,
+    "total_nodes": 706
+  }
 }

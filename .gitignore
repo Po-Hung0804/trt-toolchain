@@ -7,3 +7,4 @@ results/*_old.csv
 .home/
 .ultralytics/
 __pycache__/
+*.safetensors

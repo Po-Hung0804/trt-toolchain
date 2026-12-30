@@ -121,6 +121,10 @@ def main():
     layers = layer_info(engine_bytes)
     out.with_suffix(".layers.json").write_text(json.dumps(layers["info"], indent=2))
  
+    # an INT8 engine keeps the record of its calibration, so a benchmark row can be traced back to it
+    quant_record = onnx_path.with_suffix(".quant.json")
+    quant = json.loads(quant_record.read_text()) if args.precision == "int8" and quant_record.exists() else None
+
     meta = {
         "engine": str(out),
         "onnx": str(onnx_path),
@@ -134,6 +138,7 @@ def main():
         "engine_mb": round(len(engine_bytes) / 2**20, 2),
         "build_seconds": round(build_s, 1),
         "tensorrt": trt.__version__,
+        "quantization": quant,
     }
     out.with_suffix(".json").write_text(json.dumps(meta, indent=2))
  
