@@ -1,0 +1,70 @@
+{
+  "source": "yolo11m.pt",
+  "onnx": "models/yolo11m.onnx",
+  "size_mb": 76.89,
+  "imgsz": 640,
+  "opset": 17,
+  "exporter": "torchscript",
+  "input": {
+    "name": "images",
+    "shape": [
+      "batch",
+      3,
+      640,
+      640
+    ]
+  },
+  "output": {
+    "name": "output0",
+    "layout": "(batch, 4 box xywh px + classes, anchors)"
+  },
+  "torch": "2.11.0a0+eb65b36914.nv26.02",
+  "onnx_version": "1.18.0",
+  "nodes_before_slim": 767,
+  "nodes_after_slim": 413,
+  "op_types": {
+    "Conv": 113,
+    "Mul": 104,
+    "Sigmoid": 103,
+    "Concat": 26,
+    "Add": 21,
+    "Slice": 18,
+    "Reshape": 11,
+    "MaxPool": 3,
+    "Transpose": 3,
+    "Split": 2,
+    "MatMul": 2,
+    "Softmax": 2,
+    "Resize": 2,
+    "Sub": 2,
+    "Div": 1
+  },
+  "verify": [
+    {
+      "input": "real image, batch 1",
+      "shape": [
+        1,
+        84,
+        8400
+      ],
+      "box_max_abs_diff_px": 0.006836,
+      "cls_max_abs_diff": 4.01e-06,
+      "detections_pytorch": 50,
+      "detections_onnx": 50,
+      "pass": true
+    },
+    {
+      "input": "random, batch 4",
+      "shape": [
+        4,
+        84,
+        8400
+      ],
+      "box_max_abs_diff_px": 0.004242,
+      "cls_max_abs_diff": 1.4e-07,
+      "detections_pytorch": 0,
+      "detections_onnx": 0,
+      "pass": true
+    }
+  ]
+}

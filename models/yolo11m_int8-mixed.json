@@ -1,0 +1,36 @@
+{
+  "engine": "models/yolo11m_int8-mixed.engine",
+  "onnx": "models/yolo11m_int8-mixed.onnx",
+  "precision": "int8",
+  "imgsz": 640,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 2160,
+  "engine_layers": 277,
+  "engine_mb": 27.59,
+  "build_seconds": 21.7,
+  "tensorrt": "10.15.1.29",
+  "quantization": {
+    "source": "models/yolo11m.onnx",
+    "onnx": "models/yolo11m_int8-mixed.onnx",
+    "method": "entropy",
+    "num_calib": 256,
+    "calib_images_served": 256,
+    "calib_list": "data/coco/splits/calib.txt",
+    "excluded": {
+      "/m/model.0/.*": 3,
+      "/m/model.23/.*": 84
+    },
+    "high_precision": "fp16",
+    "quantize_seconds": 326.6,
+    "quantized_convs": 87,
+    "quantize_nodes": 192,
+    "dequantize_nodes": 192,
+    "total_nodes": 799
+  }
+}

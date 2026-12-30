@@ -1,0 +1,19 @@
+{
+  "engine": "models/yolo11m_fp16.engine",
+  "onnx": "models/yolo11m.onnx",
+  "precision": "fp16",
+  "imgsz": 640,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 889,
+  "engine_layers": 237,
+  "engine_mb": 40.55,
+  "build_seconds": 27.7,
+  "tensorrt": "10.15.1.29",
+  "quantization": null
+}

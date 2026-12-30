@@ -1,5 +1,4 @@
 import argparse 
-import csv
 import random
 from datetime import datetime 
 from pathlib import Path
@@ -7,21 +6,14 @@ from pathlib import Path
 import torch
 import yaml
 
+from bench import append_csv
+
 def make_subset(img_dir, n, seed ,out_txt):
     # create a fixed random subset of image path 
     imgs=sorted(img_dir.glob("*.jpg"))
     random.Random(seed).shuffle(imgs)
     out_txt.write_text("\n".join(str(p) for p in imgs[:n]) + "\n")
     return out_txt
-
-def append_csv(path, row):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    new_file = not path.exists()
-    with path.open("a", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(row.keys()))
-        if new_file:
-            writer.writeheader()
-        writer.writerow(row)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -36,6 +28,7 @@ def main():
     p.add_argument("--images", help="txt file listing the images to evaluate, e.g. data/coco/splits/eval.txt "
                                     "(overrides --subset)")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--run-id", default="", help="set by pipeline.py; ties the rows of one run together")
     p.add_argument("--out", default="results/baseline_accuracy.csv")
     args = p.parse_args()
  
@@ -104,6 +97,7 @@ def main():
         "seed": args.seed if (args.subset and not args.images) else "",
         "map50_95": round(float(m.box.map), 4),
         "map50": round(float(m.box.map50), 4),
+        "run_id": args.run_id,
     }
     out = Path(args.out)
     append_csv(out, row)

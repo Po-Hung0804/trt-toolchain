@@ -1,5 +1,7 @@
 import argparse
 import csv
+import os
+import shutil
 import time 
 from datetime import datetime 
 from pathlib import Path
@@ -64,11 +66,26 @@ def time_wall(fn, warmup, iters) -> list[float]:
     return times
 
 def append_csv(path: Path, row: dict) -> None:
+    """Append by column name. A file written before a column existed gets that column added (blank in
+    the old rows) through a temporary copy; otherwise the new values would land under wrong headers."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    new_file = not path.exists()
+    header = []
+    if path.exists():
+        with path.open(newline="") as f:
+            old_rows = list(csv.reader(f))
+        header = old_rows[0] if old_rows else []
+    fields = header + [k for k in row if k not in header]
+    if header and fields != header:
+        tmp = path.with_name(path.name + ".tmp")
+        with tmp.open("w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(fields)
+            writer.writerows(r + [""] * (len(fields) - len(r)) for r in old_rows[1:])
+        shutil.copymode(path, tmp)
+        os.replace(tmp, path)
     with path.open("a", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(row.keys()))
-        if new_file:
+        writer = csv.DictWriter(f, fieldnames=fields, restval="")
+        if not header:
             writer.writeheader()
         writer.writerow(row)
 
@@ -102,6 +119,7 @@ def main():
     p.add_argument("--warmup", type=int, default=100)
     p.add_argument("--iters", type=int, default=1000)
     p.add_argument("--no-e2e", action="store_true", help="skip the end-to-end predict() benchmark")
+    p.add_argument("--run-id", default="", help="set by pipeline.py; ties the rows of one run together")
     p.add_argument("--out", default="results/baseline_pytorch.csv")
     args = p.parse_args()
  
@@ -122,6 +140,8 @@ def main():
         "imgsz": args.imgsz,
         "torch": torch.__version__,
         "gpu": torch.cuda.get_device_name(0),
+        "run_id": args.run_id,
+        "iters": args.iters,
     }
     out = Path(args.out)
     rows = []

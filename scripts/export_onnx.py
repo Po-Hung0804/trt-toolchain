@@ -7,7 +7,7 @@ steps
 
 Usage (inside the container, from /workspace/proj):
     python scripts/export_onnx.py
-    python scripts/export_onnx.py --model yolov11s.pt --opset 17 # change the model
+    python scripts/export_onnx.py --model yolo11s.pt --opset 17 # change the model
     python scripts/export_onnx.py --dynamo  # try the newer torch.export-based exporter
 """
 

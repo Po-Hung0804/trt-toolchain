@@ -1,0 +1,19 @@
+{
+  "engine": "models/depth_anything_v2_small_tf32.engine",
+  "onnx": "models/depth_anything_v2_small.onnx",
+  "precision": "tf32",
+  "imgsz": 518,
+  "input": "images",
+  "batch_profile": {
+    "min": 1,
+    "opt": 4,
+    "max": 8
+  },
+  "workspace_gb": 2.0,
+  "onnx_nodes": 1543,
+  "engine_layers": 222,
+  "engine_mb": 96.72,
+  "build_seconds": 20.6,
+  "tensorrt": "10.15.1.29",
+  "quantization": null
+}

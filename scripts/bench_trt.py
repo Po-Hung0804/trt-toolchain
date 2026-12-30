@@ -6,6 +6,7 @@ Usage (inside the container, from /workspace/proj):
 """
 
 import argparse
+import json
 from datetime import datetime
 from pathlib import Path
 
@@ -29,6 +30,12 @@ def load_engine(path):
     assert engine is not None, f"failed to load {path} (built with another TensorRT version or GPU?)"
     return engine
 
+def calib_images(engine_path):
+    # distinct images the INT8 calibration really used, from the engine's build record; "" = unknown
+    record = engine_path.with_suffix(".json")
+    quant = json.loads(record.read_text()).get("quantization") if record.exists() else None
+    return (quant or {}).get("calib_images_served", "")
+
 def io_names(engine):
     inputs, outputs = [], []
     for i in range(engine.num_io_tensors):
@@ -38,8 +45,19 @@ def io_names(engine):
     return inputs[0], outputs[0]
 
 
+def set_shape(ctx, name, shape):
+    if not ctx.set_input_shape(name, shape):
+        raise RuntimeError(f"the engine does not accept shape {tuple(shape)} for {name}, see TensorRT messages above")
+
+
+def execute(ctx, handle):
+    # a failed call returns False at once; ignoring it would make a broken engine look fast
+    if not ctx.execute_async_v3(handle):
+        raise RuntimeError("execute_async_v3 failed, see TensorRT messages above")
+
+
 def bench_batch(engine, ctx, in_name, out_name, batch, imgsz, warmup, iters):
-    ctx.set_input_shape(in_name, (batch, 3, imgsz, imgsz))
+    set_shape(ctx, in_name, (batch, 3, imgsz, imgsz))
     out_shape = tuple(ctx.get_tensor_shape(out_name))
  
     in_dtype = TRT_TO_TORCH[engine.get_tensor_dtype(in_name)]
@@ -58,11 +76,11 @@ def bench_batch(engine, ctx, in_name, out_name, batch, imgsz, warmup, iters):
     handle = stream.cuda_stream
  
     def pure():
-        ctx.execute_async_v3(handle)
+        execute(ctx, handle)
  
     def io():
         d_in.copy_(h_in, non_blocking=True)
-        ctx.execute_async_v3(handle)
+        execute(ctx, handle)
         h_out.copy_(d_out, non_blocking=True)
  
     with torch.cuda.stream(stream):  # CUDA events in time_gpu record on this stream
@@ -78,6 +96,7 @@ def main():
     p.add_argument("--batches", type=int, nargs="+", default=[1, 4, 8])
     p.add_argument("--warmup", type=int, default=100)
     p.add_argument("--iters", type=int, default=1000)
+    p.add_argument("--run-id", default="", help="set by pipeline.py; ties the rows of one run together")
     p.add_argument("--out", default="results/bench_tensorrt.csv")
     args = p.parse_args()
  
@@ -101,6 +120,9 @@ def main():
         "engine_layers": engine.num_layers,
         "engine_mb": round(path.stat().st_size / 2**20, 1),
         "activation_mb": round(act_bytes / 2**20, 1),
+        "run_id": args.run_id,
+        "iters": args.iters,
+        "calib_images": calib_images(path),
     }
     out = Path(args.out)
     rows = []

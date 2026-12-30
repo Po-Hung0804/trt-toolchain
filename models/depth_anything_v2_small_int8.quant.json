@@ -1,0 +1,15 @@
+{
+  "source": "models/depth_anything_v2_small.onnx",
+  "onnx": "models/depth_anything_v2_small_int8.onnx",
+  "method": "max",
+  "num_calib": 64,
+  "calib_images_served": 64,
+  "calib_list": "data/coco/splits/calib.txt",
+  "excluded": {},
+  "high_precision": "fp32",
+  "quantize_seconds": 39.9,
+  "peak_ram_gb": 3.2,
+  "quantize_nodes": 227,
+  "dequantize_nodes": 227,
+  "total_nodes": 1184
+}
